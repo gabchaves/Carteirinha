@@ -1,0 +1,61 @@
+Quero que você crie um repositório completo (Streamlit) para um sistema de cadastro de "carteirinhas" (cartão artesanal) integrado ao Airtable. Siga estas instruções EXACTAS:
+
+1) STACK & DEPENDÊNCIAS
+- Python 3.11+ com pacotes: streamlit, pyairtable, pillow (PIL), qrcode, requests, python-dotenv.
+- Gere requirements.txt com essas dependências.
+
+2) ESTRUTURA DO PROJETO (crie arquivos e pastas)
+- streamlit_app.py            # app principal Streamlit
+- airtable_helper.py         # funções para CRUD no Airtable (inserir registro, atualizar attachment)
+- utils.py                   # funções utilitárias (gerar carteirinha com Pillow, gerar QR code)
+- assets/
+  - template_card.png        # template de fundo (crie um placeholder)
+  - logo.png                 # logo pequeno
+- .env.example               # variáveis: AIRTABLE_API_KEY, AIRTABLE_BASE_ID, AIRTABLE_TABLE_NAME
+- README.md                  # instruções de setup e execução
+- requirements.txt
+
+3) REQUISITOS FUNCIONAIS (UI e fluxo)
+- Página principal: formulário com campos:
+  - Nome completo (text)
+  - CPF (text)
+  - Telefone (text)
+  - Bairro (text)
+  - Redes sociais (text)
+  - Artesanatos (multiselect: Crochê, Tricô, Amigurumi, Costura Criativa, Outros)
+  - Número de cadastro ARTIFIOS / CLICKFIOS (text)
+  - Upload de foto (image uploader) — aceitar jpg/png
+- Botões:
+  - "Gerar pré-visualização" — cria a imagem da carteirinha em memória e mostra preview
+  - "Salvar no Airtable" — envia dados e attach da imagem para Airtable
+  - "Baixar JPG" — baixa a carteirinha gerada
+
+4) GERAÇÃO DA CARTEIRINHA (tecnica)
+- Use Pillow para abrir assets/template_card.png, redimensionar e colar a foto do usuário em um lugar definido, e desenhar textos (nome, CPF abreviado, número cadastro).
+- Gere um QR code (biblioteca qrcode) que encode uma URL de verificação (ex.: /verify?rec_id=xxx). Coloque o QR code na carteirinha.
+- Salve a imagem gerada localmente (temp) e também prepare para upload para Airtable.
+
+5) INTEGRAÇÃO AIRTABLE
+- Use pyairtable para criar um registro com os campos do formulário.
+- Para salvar a imagem da carteirinha no campo de attachment do Airtable, faça upload do arquivo para um host público (pode ser Replit static URL ou um serviço de upload temporário) e depois envie a URL no formato aceito pelo Airtable attachment: [{"url": "https://..."}]. Documente essa etapa no README.
+- Trate erros e mostre mensagens de sucesso/erro no Streamlit.
+
+6) PÁGINA DE VERIFICAÇÃO (opcional simples)
+- Crie uma rota simples (Streamlit permite query params) `/verify?rec_id=<id>` que carrega do Airtable e mostra resumo do cadastro (nome, foto, status).
+
+7) README & VARIÁVEIS DE AMBIENTE
+- README com:
+  - Como configurar as variáveis: AIRTABLE_API_KEY, AIRTABLE_BASE_ID, AIRTABLE_TABLE_NAME.
+  - Como rodar: `pip install -r requirements.txt` e `streamlit run streamlit_app.py`.
+  - Observação sobre upload de attachments (necessidade URL pública).
+- .env.example com nomes das variáveis.
+
+8) TESTES E EXEMPLO
+- Crie um registro de exemplo (seed) local que o avaliador possa testar no app sem Airtable (modo dev).
+
+9) COMMIT MESSAGES
+- Gere commits óbvios: "init: project scaffold", "feat: streamlit form + preview", "feat: airtable helper", "feat: generate card image and qr", "docs: README".
+
+Entrega:
+- Crie todo o código e arquivos mencionados, com comentários explicativos nas funções-chave (airtable_helper.py e utils.py).
+- Garanta que o app rode localmente com `streamlit run streamlit_app.py` (modo dev sem Airtable também deve funcionar).
