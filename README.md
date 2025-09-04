@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎨 Sistema de Cadastro - Carteirinhas ARTIFIOS
 
 Sistema completo para cadastro de artesãos com geração automática de carteirinhas integrado ao Airtable.
@@ -27,3 +28,6 @@ cd carteirinhas-artifios
 
 # Instale as dependências
 pip install -r requirements.txt
+=======
+# Carteirinha
+>>>>>>> e4ceac4b6d958a786c9d0915499c93fba9d98804
